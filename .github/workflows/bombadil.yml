@@ -43,19 +43,10 @@ jobs:
       - name: Wait for server
         run: curl --retry 30 --retry-all-errors --retry-delay 2 --silent --fail http://localhost:3000 >/dev/null
 
-      - name: Read Bombadil version
-        id: bombadil
-        run: echo "version=$(node -p "require('./node_modules/@antithesishq/bombadil/package.json').version")" >> "$GITHUB_OUTPUT"
-
       - name: Run Bombadil
-        uses: antithesishq/bombadil-action@d4f3fa478dfd54605f544d2c0d5f0fcfdeeec893 # v3
-        with:
-          version: ${{ steps.bombadil.outputs.version }}
-          origin: http://localhost:3000
-          specification: ./bombadil/specification.ts
-          time-limit: 5m
-          exit-on-violation: true
-          output-path: bombadil-output
+        run: npm run test:bombadil -- --no-sandbox
+        env:
+          BOMBADIL_TIME_LIMIT: 5m
 
       - name: Upload Bombadil output
         if: always()
