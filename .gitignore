@@ -47,3 +47,4 @@ yarn-error.log*
 
 # bombadil test traces
 /bombadil-output/
+/bombadil-output.bombadil
