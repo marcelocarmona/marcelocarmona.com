@@ -72,7 +72,7 @@ npm run test:bombadil:inspect    # step through the last trace
 
 `BOMBADIL_ORIGIN` (default `http://localhost:3000`) and `BOMBADIL_TIME_LIMIT` (default `2m`) override the target and duration. To replay a failing run, use the `--reproduce` command Bombadil prints.
 
-The [Bombadil workflow](.github/workflows/bombadil.yml) runs for 2 minutes on pull requests, skipping changes limited to repository documentation or the separate TRMNL project. It runs for 10 minutes on `main` nightly at 3:17 a.m. Pacific and for 10 minutes when started manually from GitHub Actions. Each run uploads its trace as the `bombadil-output` artifact when available.
+The [Bombadil workflow](.github/workflows/bombadil.yml) runs for 2 minutes on pull requests, skipping changes limited to repository documentation or the separate TRMNL project. It runs for 10 minutes on `main` nightly at 3:17 a.m. Pacific and for 10 minutes when started manually from GitHub Actions. Failed runs upload the `bombadil-output` trace artifact when available.
 
 ## React Doctor
 
