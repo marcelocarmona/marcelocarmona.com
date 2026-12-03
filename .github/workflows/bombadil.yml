@@ -2,16 +2,21 @@ name: Bombadil
 
 on:
   pull_request:
-  push:
-    branches:
-      - main
+    paths-ignore:
+      - AGENTS.md
+      - GLOSSARY.md
+      - README.md
+      - 'trmnl-hello/**'
+  schedule:
+    - cron: '17 3 * * *'
+      timezone: America/Los_Angeles
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: bombadil-${{ github.ref }}
+  group: bombadil-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -46,10 +51,10 @@ jobs:
       - name: Run Bombadil
         run: npm run test:bombadil -- --no-sandbox
         env:
-          BOMBADIL_TIME_LIMIT: 5m
+          BOMBADIL_TIME_LIMIT: ${{ github.event_name == 'pull_request' && '2m' || '10m' }}
 
-      - name: Upload Bombadil output
-        if: always()
+      - name: Upload Bombadil failure trace
+        if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: bombadil-output
