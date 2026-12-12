@@ -1,0 +1,47 @@
+---
+title: 'I built an e-paper display for my Codex usage'
+date: '2026-12-12'
+summary: 'I built InkPulse to show my Codex limits on a TRMNL e-paper display. Here’s how a local server draws each update and what the screen shows when a reading fails.'
+tags: ['Developer tools', 'E-paper', 'Codex']
+images: ['/static/images/blog/inkpulse-codex-usage.png']
+authors: ['default']
+draft: false
+---
+
+I set the percentage on my e-paper display in 112-pixel type so I could read my remaining Codex allowance from across the room. To tell whether that number is five minutes old or two hours old, I have to get close enough to read the small print in the corner.
+
+<Image
+  src="/static/images/blog/inkpulse-codex-usage.png"
+  width={800}
+  height={480}
+  alt="InkPulse shows 69% left in the five-hour window and 83% left for the week. The top right reads STALE · 10:00 AM."
+/>
+
+_I generated this image with the InkPulse renderer. The sample reading is from 10:00 AM. At 10:05 I made the next read fail._
+
+InkPulse is the dashboard I built for a 7.5-inch TRMNL display. I wanted to be able to glance over during a coding session and see how much of my five-hour allowance was left and when it would reset. The weekly allowance goes underneath. In the picture, I can see that the shorter window resets at half past twelve and that I've still got most of the week’s allowance.
+
+## My Mac does the drawing
+
+My Mac already has a signed-in copy of Codex. A local Node.js server asks it for my account limits and draws the whole screen as an 800 × 480 black-and-white bitmap. Every five minutes the TRMNL wakes up, asks the Mac for an image over Wi-Fi, and displays it. I can leave the Codex sign-in on the machine where I use it.
+
+Drawing the image on the Mac also gave me a handy way to work on the layout. The browser preview loads the same bitmap the device downloads. I can change a font size, reload the page, and see whether “Resets Today · 12:30 PM” still fits beside that big percentage. I only need the physical panel when I want to know how it reads on the desk.
+
+That arrangement comes with a catch. The Mac can draw a fresh image even when it has no fresh numbers to put in it.
+
+## What 69% means after a failed read
+
+Take the example in the picture. At 10:00, Codex reports that 31% of the five-hour allowance has been used. InkPulse converts that to 69% left and keeps the reading along with the time it was fetched. At 10:05, the device asks for another image. This time the Mac is awake and the server is running, but the call to Codex fails.
+
+Putting a zero on the screen would mean I'd used my whole allowance. Clearing it would throw away the one thing I still knew. I kept the 69%, changed the label to `STALE`, and left the clock at 10:00. Using 10:05 there would give an old reading a fresh timestamp. If the very first read fails, there's nothing to keep, so the screen says “Usage information unavailable.”
+
+I pinned this down in the [usage-source test](https://github.com/marcelocarmona/marcelocarmona.com/blob/main/trmnl-hello/server/test/usage-source.test.mjs). After one good reading and one failed call, these two assertions have to hold.
+
+```js
+assert.equal(stale.stale, true)
+assert.equal(stale.primary.remainingPercent, 69)
+```
+
+There's one failure the server can't draw a picture of. If the Mac goes to sleep, the TRMNL can't get another bitmap from it. The last image it received might still say `LIVE`. That's why I put the time beside _both_ labels. If I walk past at lunch and see “LIVE · 10:00 AM,” I'll check the Mac before counting on that 69%.
+
+If you'd like to try InkPulse, the [server setup](https://github.com/marcelocarmona/marcelocarmona.com/tree/main/trmnl-hello/server) includes the browser preview. You can see what your own limits look like before deciding whether to give them a spot on your desk.

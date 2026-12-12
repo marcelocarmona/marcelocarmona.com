@@ -2,6 +2,13 @@ import type { ProjectData } from '@/types/site'
 
 const projectsData: ProjectData[] = [
   {
+    title: 'InkPulse',
+    description:
+      'A desk display for Codex usage. My Mac reads the account limits and sends a monochrome image to a 7.5-inch e-paper screen.',
+    imgSrc: '/static/images/blog/inkpulse-codex-usage.png',
+    href: '/inkpulse-codex-usage-display',
+  },
+  {
     title: 'marcelocarmona.com',
     description: `A multilingual Next.js and MDX site for technical writing, localized routes,
     RSS feeds, structured data, and performance-minded static pages.`,
