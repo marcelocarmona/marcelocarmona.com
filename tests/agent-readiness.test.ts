@@ -278,6 +278,11 @@ describe('MDX to Markdown', () => {
     const multiline = mdxToMarkdown(['<img', '  src="/a.png"', '  alt="An A"', '/>'].join('\n'))
     expect(multiline).toBe('![An A](/a.png)')
   })
+
+  it('links to a native video in the Markdown representation', () => {
+    const video = '<video controls aria-label="Device demo" src="/demo.mp4" />'
+    expect(mdxToMarkdown(video)).toBe('[Device demo](/demo.mp4)')
+  })
 })
 
 describe('Markdown representations', () => {

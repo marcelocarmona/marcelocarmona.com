@@ -96,6 +96,10 @@ function renderJsxBlock(blockLines: string[]): string {
   const srcMatch = block.match(/src=["']([^"']+)["']/)
 
   if (srcMatch) {
+    if (/^<video\b/.test(block)) {
+      const label = block.match(/aria-label=["']([^"']*)["']/)?.[1] || 'Watch video'
+      return `[${label}](${srcMatch[1]})`
+    }
     const altMatch = block.match(/alt=["']([^"']*)["']/)
     return `![${altMatch ? altMatch[1] : ''}](${srcMatch[1]})`
   }

@@ -10,16 +10,21 @@ draft: false
 
 I set the percentage on my e-paper display in 112-pixel type so I could read my remaining Codex allowance from across the room. To tell whether that number is five minutes old or two hours old, I have to get close enough to read the small print in the corner.
 
-<Image
-  src="/static/images/blog/inkpulse-codex-usage.png"
-  width={800}
-  height={480}
-  alt="InkPulse shows 69% left in the five-hour window and 83% left for the week. The top right reads STALE · 10:00 AM."
+<video
+  aria-label="InkPulse e-paper display refreshing on my desk"
+  className="mx-auto block w-80 rounded-lg"
+  controls
+  playsInline
+  preload="none"
+  width={720}
+  height={1280}
+  poster="/static/images/blog/inkpulse-device-poster.jpg"
+  src="/static/videos/inkpulse-device.mp4"
 />
 
-_I generated this image with the InkPulse renderer. The sample reading is from 10:00 AM. At 10:05 I made the next read fail._
+_Watch the panel after I press the button on the ESP32 board. It goes blank, flashes dark, then settles on 62% left. [Original clip on X](https://x.com/carmonamarcelo/status/2120376619563200760)._
 
-InkPulse is the dashboard I built for a 7.5-inch TRMNL display. I wanted to be able to glance over during a coding session and see how much of my five-hour allowance was left and when it would reset. The weekly allowance goes underneath. In the picture, I can see that the shorter window resets at half past twelve and that I've still got most of the week’s allowance.
+InkPulse is the dashboard I built for a 7.5-inch TRMNL display. I wanted to be able to glance over during a coding session and see how much of my five-hour allowance was left and when it would reset. The weekly allowance goes underneath. In the clip, both numbers fit on a panel resting on my laptop, with the board still hanging off the ribbon cable.
 
 ## My Mac does the drawing
 
@@ -31,7 +36,14 @@ That arrangement comes with a catch. The Mac can draw a fresh image even when it
 
 ## What 69% means after a failed read
 
-Take the example in the picture. At 10:00, Codex reports that 31% of the five-hour allowance has been used. InkPulse converts that to 69% left and keeps the reading along with the time it was fetched. At 10:05, the device asks for another image. This time the Mac is awake and the server is running, but the call to Codex fails.
+To see what happens when a refresh fails, I gave the renderer a sample reading. At 10:00, Codex reports that 31% of the five-hour allowance has been used. InkPulse converts that to 69% left and keeps the reading along with the time it was fetched. At 10:05, the device asks for another image. This time the Mac is awake and the server is running, but the call to Codex fails.
+
+<Image
+  src="/static/images/blog/inkpulse-codex-usage.png"
+  width={800}
+  height={480}
+  alt="InkPulse shows 69% left in the five-hour window and 83% left for the week. The top right reads STALE · 10:00 AM."
+/>
 
 Putting a zero on the screen would mean I'd used my whole allowance. Clearing it would throw away the one thing I still knew. I kept the 69%, changed the label to `STALE`, and left the clock at 10:00. Using 10:05 there would give an old reading a fresh timestamp. If the very first read fails, there's nothing to keep, so the screen says “Usage information unavailable.”
 
