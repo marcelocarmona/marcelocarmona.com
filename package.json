@@ -86,7 +86,7 @@
     "eslint-plugin-react-doctor": "^0.9.23",
     "husky": "^9.1.7",
     "inquirer": "^14.3.2",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "tw-animate-css": "^1.5.0",
     "typescript": "^6.0.3",
