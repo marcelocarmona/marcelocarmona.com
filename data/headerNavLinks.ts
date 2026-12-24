@@ -1,7 +1,7 @@
 import {
   getAboutPath,
   getBlogPath,
-  getBookPath,
+  getContactPath,
   getGuidesPath,
   getHowIWorkPath,
   getTagsPath,
@@ -17,7 +17,7 @@ export function getHeaderNavLinks(locale: LocaleInput): HeaderNavLink[] {
     { href: getBlogPath(locale), title: navigation.blog },
     { href: getGuidesPath(locale), title: navigation.guides },
     { href: getTagsPath(locale), title: navigation.tags },
-    { href: getBookPath(locale), title: navigation.book },
+    { href: getContactPath(locale), title: navigation.contact },
     { href: getHowIWorkPath(locale), title: navigation.howIWork },
     { href: getAboutPath(locale), title: navigation.about },
   ]

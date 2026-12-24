@@ -6,7 +6,7 @@ The site currently includes:
 
 - English and Spanish routes
 - Blog, guides, projects, tags, and about pages
-- A Cal.com booking page at `/book`
+- Contact pages at `/contact` and `/es/contact`
 - Vercel Analytics and Speed Insights in production
 
 ## Stack

@@ -245,7 +245,7 @@ function buildWhenToUseSection(): string[] {
     '3. Ask for Markdown with `Accept: text/markdown`, or append `.md` to any published URL. Responses set `Vary: Accept` and link the HTML canonical.',
     '4. Cite the `canonicalUrl` field. Pair English and Spanish versions through `translationKey`.',
     '5. Paginated archives expose `rel="prev"` and `rel="next"`; follow them to reach every article.',
-    `6. Contact is ${siteMetadata.email} and booking is ${absoluteUrl('/book')}. Treat booking and newsletter submissions as write actions that need explicit user approval.`,
+    `6. For contact details, see ${absoluteUrl('/contact')}. Newsletter submissions need explicit user approval.`,
     '',
   ]
 }
@@ -288,7 +288,6 @@ export async function generateLlmsTxt() {
     '- Public article pages are server-rendered and include canonical metadata, language alternates, JSON-LD, RSS, and sitemap coverage.',
     '- Every public page also serves a Markdown representation through `Accept: text/markdown` content negotiation, or by appending `.md` to the URL.',
     '- Unknown paths return HTTP 404 with a Markdown body that lists these indexes, so a wrong guess still ends in a usable next step.',
-    '- The booking page uses a third-party Cal.com embed and also links to the hosted Cal.com page.',
     '- Newsletter endpoints should be treated as write actions and require user intent before submitting data.',
     '',
   ].join('\n')
@@ -376,7 +375,7 @@ export async function generateLlmsFullTxt() {
     '- Prefer article canonical URLs over alternate route guesses.',
     '- Append `.md` to any URL listed here, or send `Accept: text/markdown`, to receive the Markdown representation of that page.',
     '- Use the language and hrefLang fields when matching English and Spanish content.',
-    '- Treat forms, booking, and newsletter submissions as actions that need explicit user approval.',
+    '- Treat forms and newsletter submissions as actions that need explicit user approval.',
     '- Do not infer private or unpublished content from repository paths; only public URLs in this index are intended for public use.',
     '',
   ].join('\n')

@@ -27,10 +27,6 @@ const enUi = {
       title: 'About',
       description: `${siteMetadata.author} is a software engineer focused on frontend architecture, React, Next.js, and performance-minded product delivery.`,
     },
-    book: {
-      title: 'Book a Call',
-      description: `Book a call with ${siteMetadata.author}. Pick a time that works for you and the meeting is confirmed automatically.`,
-    },
     guides: {
       title: 'Guides',
       description: 'Topic hubs for React, frontend architecture, and platform engineering.',
@@ -48,7 +44,6 @@ const enUi = {
     },
   },
   footer: {
-    bookCall: 'Book a call',
     contact: 'Contact',
     eyebrow: 'Software engineering',
     privacy: 'Privacy',
@@ -70,7 +65,7 @@ const enUi = {
   navigation: {
     about: 'About',
     blog: 'Blog',
-    book: 'Book',
+    contact: 'Contact',
     guides: 'Guides',
     howIWork: 'How I Work',
     tags: 'Tags',

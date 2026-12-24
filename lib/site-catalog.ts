@@ -4,7 +4,6 @@ import { getLanguageLabel, toHreflang } from '@/lib/i18n/config'
 import {
   getAboutPath,
   getBlogPath,
-  getBookPath,
   getContactPath,
   getFeedPath,
   getGuidesPath,
@@ -65,18 +64,6 @@ export const PUBLIC_STATIC_PAGES = [
     locale: 'es',
     path: getTagsPath('es'),
     description: 'Explora artículos en español por etiqueta.',
-  },
-  {
-    title: 'Book a Call',
-    locale: 'en',
-    path: getBookPath('en'),
-    description: 'Schedule a call with Marcelo Carmona.',
-  },
-  {
-    title: 'Reservar llamada',
-    locale: 'es',
-    path: getBookPath('es'),
-    description: 'Reserva una llamada con Marcelo Carmona.',
   },
   {
     title: 'About',

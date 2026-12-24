@@ -2,23 +2,18 @@ import Link from '@/components/Link'
 import { Typeset } from '@/components/ui/typography'
 import siteMetadata from '@/data/siteMetadata'
 import { getTrustPageCopy, type TrustPageKind } from '@/data/trustPages'
-import { getBookPath, getContactPath } from '@/lib/i18n/routes'
+import { getContactPath } from '@/lib/i18n/routes'
 import type { Locale } from '@/types/content'
 
-const actionCopy: Record<
-  Locale,
-  { heading: string; email: string; book: string; privacyContact: string }
-> = {
+const actionCopy: Record<Locale, { heading: string; email: string; privacyContact: string }> = {
   en: {
     heading: 'Contact details',
     email: 'Email Marcelo',
-    book: 'Book a call',
     privacyContact: 'Contact Marcelo about privacy',
   },
   es: {
     heading: 'Datos de contacto',
     email: 'Enviar correo a Marcelo',
-    book: 'Reservar una llamada',
     privacyContact: 'Contactar a Marcelo sobre privacidad',
   },
 }
@@ -56,7 +51,6 @@ export default function TrustPage({
           <h2>{actions.heading}</h2>
           <p className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href={`mailto:${siteMetadata.email}`}>{actions.email}</Link>
-            {kind === 'contact' && <Link href={getBookPath(locale)}>{actions.book}</Link>}
             {kind === 'privacy' && (
               <Link href={getContactPath(locale)}>{actions.privacyContact}</Link>
             )}

@@ -28,10 +28,6 @@ const esUi = {
       title: 'Acerca de mí',
       description: `${siteMetadata.author} es ingeniero de software enfocado en arquitectura frontend, React, Next.js y rendimiento web.`,
     },
-    book: {
-      title: 'Reservar llamada',
-      description: `Reserva una llamada con ${siteMetadata.author}. Elige un horario que funcione para ti y la reunión se confirma automáticamente.`,
-    },
     guides: {
       title: 'Guías',
       description: 'Rutas de aprendizaje sobre React, arquitectura frontend y rendimiento web.',
@@ -49,7 +45,6 @@ const esUi = {
     },
   },
   footer: {
-    bookCall: 'Reservar llamada',
     contact: 'Contacto',
     eyebrow: 'Ingeniería de software',
     privacy: 'Privacidad',
@@ -71,7 +66,7 @@ const esUi = {
   navigation: {
     about: 'Acerca',
     blog: 'Blog',
-    book: 'Reservar',
+    contact: 'Contacto',
     guides: 'Guías',
     howIWork: 'Cómo trabajo',
     tags: 'Etiquetas',

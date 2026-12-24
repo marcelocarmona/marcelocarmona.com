@@ -69,11 +69,6 @@ export function getFeedPath(locale: LocaleInput): string {
   return prefix ? `${prefix}/feed.xml` : '/feed.xml'
 }
 
-export function getBookPath(locale: LocaleInput): string {
-  const prefix = getLocalePrefix(locale)
-  return prefix ? `${prefix}/book` : '/book'
-}
-
 export function getAboutPath(locale: LocaleInput): string {
   const prefix = getLocalePrefix(locale)
   return prefix ? `${prefix}/about` : '/about'
