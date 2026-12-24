@@ -9,7 +9,6 @@ import { getLanguageLabel, normalizeLocale, toHreflang } from '@/lib/i18n/config
 import {
   getBlogPagePath,
   getBlogPath,
-  getBookPath,
   getContactPath,
   getGuidesPath,
   getHomePath,
@@ -278,19 +277,7 @@ function renderStaticPageMarkdown(page: {
 function renderTrustPageMarkdown(kind: TrustPageKind, locale: Locale): string {
   const page = getTrustPageCopy(kind, locale)
   const canonicalPath = kind === 'contact' ? getContactPath(locale) : getPrivacyPath(locale)
-  const actionLines =
-    kind === 'contact'
-      ? [
-          `- Email: ${link(siteMetadata.email, `mailto:${siteMetadata.email}`)}`,
-          `- Book a call: ${link(absoluteUrl(getBookPath(locale)), absoluteUrl(getBookPath(locale)))}`,
-        ]
-      : [
-          `- Email: ${link(siteMetadata.email, `mailto:${siteMetadata.email}`)}`,
-          `- Contact page: ${link(
-            absoluteUrl(getContactPath(locale)),
-            absoluteUrl(getContactPath(locale))
-          )}`,
-        ]
+  const contactUrl = absoluteUrl(getContactPath(locale))
 
   return compact([
     `# ${page.title}`,
@@ -307,7 +294,8 @@ function renderTrustPageMarkdown(kind: TrustPageKind, locale: Locale): string {
     ]),
     '## Contact details',
     '',
-    ...actionLines,
+    `- Email: ${link(siteMetadata.email, `mailto:${siteMetadata.email}`)}`,
+    kind === 'privacy' ? `- Contact page: ${link(contactUrl, contactUrl)}` : '',
     '',
     ...discoveryFooter(),
     '',

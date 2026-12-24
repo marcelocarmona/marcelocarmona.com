@@ -3,7 +3,7 @@ import Link from '@/components/Link'
 import SocialIcon from '@/components/social-icons'
 import { Typeset } from '@/components/ui/typography'
 import siteMetadata from '@/data/siteMetadata'
-import { getBookPath } from '@/lib/i18n/routes'
+import { getContactPath } from '@/lib/i18n/routes'
 import type { Locale } from '@/types/content'
 
 export const aboutCopy: Record<
@@ -26,9 +26,8 @@ export const aboutCopy: Record<
       'I have particular experience with React and Next.js, web performance, cloud platforms, and the boundaries between application code and delivery systems. I prefer small, observable changes, clear ownership, and technical decisions that a team can explain and maintain later.',
       'This site is where I publish practical notes, guides, and examples from that work. The goal is to make the tradeoffs visible: what a pattern solves, where it can fail, how to verify it, and when a simpler approach is enough.',
     ],
-    connect:
-      'If you are interested in connecting, you can book a call or find me on the channels below.',
-    cta: 'Book a call',
+    connect: 'If you have a technical question or a project in mind, send me an email.',
+    cta: 'Contact me',
     occupation: 'Software engineer',
   },
   es: {
@@ -40,9 +39,8 @@ export const aboutCopy: Record<
       'Tengo experiencia especial con React y Next.js, rendimiento web, plataformas cloud y los límites entre el código de una aplicación y sus sistemas de entrega. Prefiero cambios pequeños y observables, responsabilidades claras y decisiones técnicas que un equipo pueda explicar y mantener después.',
       'Este sitio es donde publico notas prácticas, guías y ejemplos de ese trabajo. El objetivo es hacer visibles las decisiones: qué resuelve un patrón, dónde puede fallar, cómo verificarlo y cuándo es suficiente una solución más sencilla.',
     ],
-    connect:
-      'Si quieres conversar, puedes reservar una llamada o encontrarme en los canales de abajo.',
-    cta: 'Reservar llamada',
+    connect: 'Si tienes una pregunta técnica o un proyecto en mente, escríbeme por correo.',
+    cta: 'Contáctame',
     occupation: 'Ingeniero de software',
   },
 }
@@ -84,7 +82,7 @@ export default function AboutPage({ locale = 'en' }: { locale?: Locale }) {
           ))}
           <p>{copy.connect}</p>
           <p>
-            <Link href={getBookPath(locale)}>{copy.cta}</Link>
+            <Link href={getContactPath(locale)}>{copy.cta}</Link>
           </p>
         </Typeset>
       </div>

@@ -6,7 +6,6 @@ import {
   getAboutPath,
   getBlogPagePath,
   getBlogPath,
-  getBookPath,
   getContactPath,
   getFeedPath,
   getGuidesPath,
@@ -29,7 +28,7 @@ type VideoPost = ContentFrontMatter & { video: VideoFrontMatter }
  */
 export type PageReference =
   | {
-      kind: 'home' | 'tags' | 'about' | 'book' | 'guides' | 'howIWork' | 'contact' | 'privacy'
+      kind: 'home' | 'tags' | 'about' | 'guides' | 'howIWork' | 'contact' | 'privacy'
       locale: Locale
     }
   | { kind: 'blog'; locale: Locale; page?: number }
@@ -141,8 +140,6 @@ function listingPath(page: ListingPage, locale: Locale): string {
       return getTagPath(locale, page.tag)
     case 'about':
       return getAboutPath(locale)
-    case 'book':
-      return getBookPath(locale)
     case 'guides':
       return getGuidesPath(locale)
     case 'howIWork':

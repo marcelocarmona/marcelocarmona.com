@@ -38,13 +38,13 @@ const ContentSecurityPolicy = `
   object-src 'none';
   form-action 'self';
   frame-ancestors 'none';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app marcelocarmona-com.disqus.com www.googletagmanager.com www.google-analytics.com https://static.cloudflareinsights.com app.cal.com cal.com;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app marcelocarmona-com.disqus.com www.googletagmanager.com www.google-analytics.com https://static.cloudflareinsights.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src * blob: data:;
   media-src 'self';
   connect-src *;
   font-src 'self';
-  frame-src giscus.app disqus.com www.youtube.com codesandbox.io app.cal.com cal.com;
+  frame-src giscus.app disqus.com www.youtube.com codesandbox.io;
   worker-src 'self' blob:;
 `
 
@@ -106,6 +106,10 @@ const nextConfig: NextConfig = withBundleAnalyzer({
   },
   async redirects() {
     return [
+      { source: '/book', destination: '/contact', permanent: true },
+      { source: '/es/book', destination: '/es/contact', permanent: true },
+      { source: '/book.md', destination: '/contact.md', permanent: true },
+      { source: '/es/book.md', destination: '/es/contact.md', permanent: true },
       {
         source: '/diagrams-you-can-break',
         destination: '/interactive-distributed-systems',

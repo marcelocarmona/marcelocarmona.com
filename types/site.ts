@@ -10,7 +10,6 @@ export interface SiteMetadata {
   siteLogo: string
   image: string
   socialBanner: string
-  calCom: string
   email: string
   github: string
   twitter: string

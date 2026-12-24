@@ -8,7 +8,6 @@ import robots from '../app/robots'
 import { getHeaderNavLinks } from '../data/headerNavLinks'
 import {
   getAboutPath,
-  getBookPath,
   getContactPath,
   getGuidesPath,
   getHowIWorkPath,
@@ -30,14 +29,12 @@ const siteUrl = 'https://marcelocarmona.com'
 describe('localized route helpers', () => {
   it('keeps static page paths localized by locale', () => {
     expect(getAboutPath('en')).toBe('/about')
-    expect(getBookPath('en')).toBe('/book')
     expect(getContactPath('en')).toBe('/contact')
     expect(getGuidesPath('en')).toBe('/guides')
     expect(getHowIWorkPath('en')).toBe('/how-i-work')
     expect(getPrivacyPath('en')).toBe('/privacy')
 
     expect(getAboutPath('es')).toBe('/es/about')
-    expect(getBookPath('es')).toBe('/es/book')
     expect(getContactPath('es')).toBe('/es/contact')
     expect(getGuidesPath('es')).toBe('/es/guides')
     expect(getHowIWorkPath('es')).toBe('/es/how-i-work')
@@ -61,7 +58,7 @@ describe('localized route helpers', () => {
       '/es/blog',
       '/es/guides',
       '/es/tags',
-      '/es/book',
+      '/es/contact',
       '/es/how-i-work',
       '/es/about',
     ])
@@ -207,7 +204,6 @@ describe('localized metadata for every page kind', () => {
     [{ kind: 'blog', locale: 'en', page: 2 }, '/blog/page/2', '/es/blog/page/2'],
     [{ kind: 'tags', locale: 'en' }, '/tags', '/es/tags'],
     [{ kind: 'about', locale: 'en' }, '/about', '/es/about'],
-    [{ kind: 'book', locale: 'en' }, '/book', '/es/book'],
     [{ kind: 'guides', locale: 'en' }, '/guides', '/es/guides'],
     [{ kind: 'howIWork', locale: 'en' }, '/how-i-work', '/es/how-i-work'],
     [{ kind: 'contact', locale: 'en' }, '/contact', '/es/contact'],
@@ -292,7 +288,8 @@ describe('sitemap', () => {
     const urls = (await sitemap()).map((entry) => entry.url)
 
     expect(urls).toContain(`${siteUrl}/es/about`)
-    expect(urls).toContain(`${siteUrl}/es/book`)
+    expect(urls).not.toContain(`${siteUrl}/book`)
+    expect(urls).not.toContain(`${siteUrl}/es/book`)
     expect(urls).toContain(`${siteUrl}/contact`)
     expect(urls).toContain(`${siteUrl}/privacy`)
     expect(urls).toContain(`${siteUrl}/es/contact`)
@@ -407,6 +404,9 @@ describe('AI discovery', () => {
     expect(llmsFullTxt).toContain('## Spanish Articles')
     expect(llmsFullTxt).toContain(`${siteUrl}/es/comentarios-en-jsx`)
     expect(llmsFullTxt).toContain('## Agent Guidance')
+    for (const text of [llmsTxt, llmsFullTxt]) {
+      expect(text).not.toMatch(/\/(?:es\/)?book\b|cal\.com/i)
+    }
   })
 })
 

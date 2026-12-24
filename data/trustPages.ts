@@ -21,12 +21,12 @@ export const trustPages: Record<TrustPageKind, Record<Locale, TrustPageCopy>> = 
       description:
         'Contact Marcelo Carmona about software engineering, web products, frontend architecture, cloud infrastructure, and AI tooling.',
       intro:
-        'The simplest way to reach me is by email. You can also reserve a time on my calendar when a live conversation is more useful. I welcome specific questions about software engineering, product delivery, frontend architecture, cloud infrastructure, performance, and practical AI tooling.',
+        'The simplest way to reach me is by email. I welcome specific questions about software engineering, product delivery, frontend architecture, cloud infrastructure, performance, and practical AI tooling.',
       sections: [
         {
           title: 'Ways to get in touch',
           paragraphs: [
-            'Email works best for an introduction, a technical question, or a project outline. Booking a call is useful when the problem needs context, tradeoff discussion, or a screen-sharing session. The public social profiles linked on this site are another way to verify my identity and follow my technical work.',
+            'Email works best for an introduction, a technical question, or a project outline. The public social profiles linked on this site are another way to verify my identity and follow my technical work.',
           ],
         },
         {
@@ -48,12 +48,12 @@ export const trustPages: Record<TrustPageKind, Record<Locale, TrustPageCopy>> = 
       description:
         'Contacta a Marcelo Carmona sobre ingeniería de software, productos web, arquitectura frontend, infraestructura cloud y herramientas de IA.',
       intro:
-        'La forma más sencilla de contactarme es por correo electrónico. También puedes reservar un horario en mi calendario cuando sea más útil conversar en vivo. Recibo preguntas concretas sobre ingeniería de software, entrega de productos, arquitectura frontend, infraestructura cloud, rendimiento y herramientas prácticas de IA.',
+        'La forma más sencilla de contactarme es por correo electrónico. Recibo preguntas concretas sobre ingeniería de software, entrega de productos, arquitectura frontend, infraestructura cloud, rendimiento y herramientas prácticas de IA.',
       sections: [
         {
           title: 'Formas de contactar',
           paragraphs: [
-            'El correo funciona mejor para una presentación, una pregunta técnica o el resumen de un proyecto. Reservar una llamada es útil cuando el problema necesita contexto, una conversación sobre decisiones o compartir pantalla. Los perfiles públicos enlazados en este sitio también permiten verificar mi identidad y seguir mi trabajo técnico.',
+            'El correo funciona mejor para una presentación, una pregunta técnica o el resumen de un proyecto. Los perfiles públicos enlazados en este sitio también permiten verificar mi identidad y seguir mi trabajo técnico.',
           ],
         },
         {
@@ -75,9 +75,9 @@ export const trustPages: Record<TrustPageKind, Record<Locale, TrustPageCopy>> = 
     en: {
       title: 'Privacy',
       description:
-        'Privacy information for marcelocarmona.com, including analytics, comments, booking, and direct communications.',
+        'Privacy information for marcelocarmona.com, including analytics, comments, and direct communications.',
       intro:
-        'This notice explains what can happen to information when you visit marcelocarmona.com or choose to contact me. The site publishes technical articles and professional information. It does not currently offer user accounts, paid checkout, or an active newsletter signup. This notice was last updated on August 26, 2026.',
+        'This notice explains what can happen to information when you visit marcelocarmona.com or choose to contact me. The site publishes technical articles and professional information. It does not currently offer user accounts, paid checkout, or an active newsletter signup. This notice was last updated on December 24, 2026.',
       sections: [
         {
           title: 'Information processed during a visit',
@@ -88,13 +88,13 @@ export const trustPages: Record<TrustPageKind, Record<Locale, TrustPageCopy>> = 
         {
           title: 'Information you choose to provide',
           paragraphs: [
-            'If you send email, I receive the address, message, and attachments you choose to provide through your email service. If you book a call, Cal.com processes the scheduling details you submit. Article comments use giscus, which connects to GitHub Discussions and may require a GitHub account. These services process information under their own terms and privacy practices.',
+            'If you send email, I receive the address, message, and attachments you choose to provide through your email service. Article comments use giscus, which connects to GitHub Discussions and may require a GitHub account. These services process information under their own terms and privacy practices.',
           ],
         },
         {
           title: 'How information is used',
           paragraphs: [
-            'Visit information is used to operate, secure, measure, and improve the site. Direct communications are used to answer the request, prepare for a scheduled conversation, maintain appropriate business records, and follow up on work you ask about. Information may also be preserved or disclosed when reasonably necessary to protect the site, prevent abuse, or comply with a legal obligation.',
+            'Visit information is used to operate, secure, measure, and improve the site. Direct communications are used to answer the request, maintain appropriate business records, and follow up on work you ask about. Information may also be preserved or disclosed when reasonably necessary to protect the site, prevent abuse, or comply with a legal obligation.',
           ],
         },
         {
@@ -108,9 +108,9 @@ export const trustPages: Record<TrustPageKind, Record<Locale, TrustPageCopy>> = 
     es: {
       title: 'Privacidad',
       description:
-        'Información de privacidad de marcelocarmona.com, incluyendo analítica, comentarios, reservas y comunicaciones directas.',
+        'Información de privacidad de marcelocarmona.com, incluyendo analítica, comentarios y comunicaciones directas.',
       intro:
-        'Este aviso explica qué puede ocurrir con la información cuando visitas marcelocarmona.com o decides contactarme. El sitio publica artículos técnicos e información profesional. Actualmente no ofrece cuentas de usuario, pagos ni un formulario activo de suscripción. Este aviso fue actualizado por última vez el 26 de agosto de 2026.',
+        'Este aviso explica qué puede ocurrir con la información cuando visitas marcelocarmona.com o decides contactarme. El sitio publica artículos técnicos e información profesional. Actualmente no ofrece cuentas de usuario, pagos ni un formulario activo de suscripción. Este aviso fue actualizado por última vez el 24 de diciembre de 2026.',
       sections: [
         {
           title: 'Información procesada durante una visita',
@@ -121,13 +121,13 @@ export const trustPages: Record<TrustPageKind, Record<Locale, TrustPageCopy>> = 
         {
           title: 'Información que decides proporcionar',
           paragraphs: [
-            'Si envías un correo, recibo la dirección, el mensaje y los archivos que decidas proporcionar mediante tu servicio de correo. Si reservas una llamada, Cal.com procesa los datos de agenda que envías. Los comentarios de los artículos usan giscus, que se conecta con GitHub Discussions y puede requerir una cuenta de GitHub. Estos servicios procesan información de acuerdo con sus propios términos y prácticas de privacidad.',
+            'Si envías un correo, recibo la dirección, el mensaje y los archivos que decidas proporcionar mediante tu servicio de correo. Los comentarios de los artículos usan giscus, que se conecta con GitHub Discussions y puede requerir una cuenta de GitHub. Estos servicios procesan información de acuerdo con sus propios términos y prácticas de privacidad.',
           ],
         },
         {
           title: 'Cómo se utiliza la información',
           paragraphs: [
-            'La información de las visitas se utiliza para operar, proteger, medir y mejorar el sitio. Las comunicaciones directas se usan para responder a la solicitud, preparar una conversación reservada, mantener registros profesionales apropiados y dar seguimiento al trabajo consultado. La información también puede conservarse o divulgarse cuando sea razonablemente necesario para proteger el sitio, prevenir abusos o cumplir una obligación legal.',
+            'La información de las visitas se utiliza para operar, proteger, medir y mejorar el sitio. Las comunicaciones directas se usan para responder a la solicitud, mantener registros profesionales apropiados y dar seguimiento al trabajo consultado. La información también puede conservarse o divulgarse cuando sea razonablemente necesario para proteger el sitio, prevenir abusos o cumplir una obligación legal.',
           ],
         },
         {

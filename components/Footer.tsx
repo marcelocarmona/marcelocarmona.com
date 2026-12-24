@@ -2,7 +2,7 @@ import siteMetadata from '@/data/siteMetadata'
 import SocialIcon from '@/components/social-icons'
 import Link from './Link'
 import { DisplayTitle, Eyebrow, MutedText } from './ui/typography'
-import { getBookPath, getContactPath, getPrivacyPath } from '@/lib/i18n/routes'
+import { getContactPath, getPrivacyPath } from '@/lib/i18n/routes'
 import { getUiCopy } from '@/lib/i18n/ui'
 import type { LocaleInput } from '@/types/content'
 
@@ -48,14 +48,6 @@ export default function Footer({ locale = 'en' }: { locale?: LocaleInput }) {
             <SocialIcon kind="github" href={siteMetadata.github} size="6" />
             <SocialIcon kind="linkedin" href={siteMetadata.linkedin} size="6" />
             <SocialIcon kind="twitter" href={siteMetadata.twitter} size="6" />
-          </div>
-          <div className="mb-3 text-sm font-medium">
-            <Link
-              href={getBookPath(locale)}
-              className="text-primary underline-offset-4 hover:underline"
-            >
-              {footer.bookCall}
-            </Link>
           </div>
           <FooterTrustLinks locale={locale} />
           <MutedText as="div" className="mb-2 flex gap-2 text-sm">
