@@ -3,7 +3,9 @@ import matter from 'gray-matter'
 import path from 'path'
 import * as jsxRuntime from 'react/jsx-runtime'
 import vitesseDark from 'shiki/themes/vitesse-dark.mjs'
-import type { ContentFrontMatter, MdxFile, TocHeading } from '@/types/content'
+import { SUPPORTED_LOCALES } from '@/lib/i18n/config'
+import { POSTS_PER_PAGE } from '@/lib/posts'
+import type { ContentFrontMatter, Locale, MdxFile, TocHeading } from '@/types/content'
 import { normalizeLocale } from './locales'
 import getAllFilesRecursively from './utils/files'
 import remarkTocHeadings from './remark-toc-headings'
@@ -172,4 +174,13 @@ export async function getAllFilesFrontMatter(
   })
 
   return allFrontMatter.sort((a, b) => dateSortDesc(a.date, b.date))
+}
+
+/** Locales whose blog archive reaches this page, so hreflang never links to a 404. */
+export async function getBlogPageLocales(page: number): Promise<Locale[]> {
+  const posts = await getAllFilesFrontMatter('blog')
+  return SUPPORTED_LOCALES.filter((locale) => {
+    const postCount = posts.filter((post) => post.locale === locale).length
+    return page <= Math.ceil(postCount / POSTS_PER_PAGE)
+  })
 }

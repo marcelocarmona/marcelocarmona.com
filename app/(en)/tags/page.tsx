@@ -25,7 +25,7 @@ export default async function TagsPage() {
             <Tag locale="en" text={tag} />
             <Link
               href={`${getTagsPath('en')}/${kebabCase(tag)}`}
-              className="-ml-2 text-sm font-semibold uppercase text-muted-foreground"
+              className="-ml-2 py-1.5 text-sm font-semibold uppercase text-muted-foreground"
             >
               {` (${tags[tag]})`}
             </Link>

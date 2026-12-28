@@ -7,7 +7,7 @@ const Tag = ({ locale = 'en', text }: { locale?: LocaleInput; text: string }) =>
   return (
     <Link
       href={getTagPath(locale, kebabCase(text))}
-      className="mr-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors duration-(--duration-ui) ease-(--ease-out-soft) hover:text-primary"
+      className="mr-3 inline-block py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors duration-(--duration-ui) ease-(--ease-out-soft) hover:text-primary"
     >
       {text.split(' ').join('-')}
     </Link>

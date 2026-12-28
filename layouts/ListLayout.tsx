@@ -97,14 +97,14 @@ export default function ListLayout({
                   </dl>
                   <div className="flex flex-col gap-3 xl:col-span-3">
                     <div>
-                      <h3 className="font-display text-2xl font-semibold leading-snug tracking-tight">
+                      <h2 className="font-display text-2xl font-semibold leading-snug tracking-tight">
                         <HoverPrefetchLink
                           href={getPostPath(resolvedLocale, slug)}
                           className="text-foreground"
                         >
                           {title}
                         </HoverPrefetchLink>
-                      </h3>
+                      </h2>
                       <div className="flex flex-wrap">
                         {(tags || []).map((tag) => (
                           <Tag key={tag} locale={resolvedLocale} text={tag} />

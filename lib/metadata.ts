@@ -28,10 +28,16 @@ type VideoPost = ContentFrontMatter & { video: VideoFrontMatter }
  */
 export type PageReference =
   | {
-      kind: 'home' | 'tags' | 'about' | 'guides' | 'howIWork' | 'contact' | 'privacy'
+      kind: 'home' | 'blog' | 'tags' | 'about' | 'guides' | 'howIWork' | 'contact' | 'privacy'
       locale: Locale
     }
-  | { kind: 'blog'; locale: Locale; page?: number }
+  | {
+      kind: 'blogPage'
+      locale: Locale
+      page: number
+      /** Locales with enough posts to have this page. */
+      availableLocales: Locale[]
+    }
   | {
       kind: 'tag'
       locale: Locale
@@ -91,7 +97,7 @@ function listingMetadata(page: ListingPage): Metadata {
   const { locale } = page
   const { meta } = getUiCopy(locale)
   const pathIn = (target: Locale) => listingPath(page, target)
-  const availableLocales = page.kind === 'tag' ? page.availableLocales : SUPPORTED_LOCALES
+  const availableLocales = 'availableLocales' in page ? page.availableLocales : SUPPORTED_LOCALES
   const translations = translationsFor(locale, availableLocales, pathIn)
 
   switch (page.kind) {
@@ -107,10 +113,12 @@ function listingMetadata(page: ListingPage): Metadata {
     case 'blog':
       return websiteMetadata({
         locale,
-        ...(page.page ? meta.blogPage(page.page) : meta.blog),
+        ...meta.blog,
         translations,
-        feed: page.page ? undefined : getFeedPath(locale),
+        feed: getFeedPath(locale),
       })
+    case 'blogPage':
+      return websiteMetadata({ locale, ...meta.blogPage(page.page), translations })
     case 'tag':
       return websiteMetadata({
         locale,
@@ -133,7 +141,9 @@ function listingPath(page: ListingPage, locale: Locale): string {
     case 'home':
       return getHomePath(locale)
     case 'blog':
-      return page.page ? getBlogPagePath(locale, page.page) : getBlogPath(locale)
+      return getBlogPath(locale)
+    case 'blogPage':
+      return getBlogPagePath(locale, page.page)
     case 'tags':
       return getTagsPath(locale)
     case 'tag':
