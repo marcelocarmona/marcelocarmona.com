@@ -18,7 +18,7 @@ import {
 import generateRss from '../lib/generate-rss'
 import { generateAiIndex, generateLlmsFullTxt, generateLlmsTxt } from '../lib/ai-discovery'
 import { absoluteUrl, localizedMetadata, type PageReference } from '../lib/metadata'
-import { getAllFilesFrontMatter } from '../lib/mdx'
+import { getAllFilesFrontMatter, getBlogPageLocales } from '../lib/mdx'
 import { hasMeaningfulUpdate } from '../lib/posts'
 import { AI_DISCOVERY_PATHS, getPublicStaticPages } from '../lib/site-catalog'
 import formatDate from '../lib/utils/formatDate'
@@ -201,7 +201,11 @@ describe('localized metadata for every page kind', () => {
   const pages: Array<[PageReference, string, string]> = [
     [{ kind: 'home', locale: 'en' }, '/', '/es'],
     [{ kind: 'blog', locale: 'en' }, '/blog', '/es/blog'],
-    [{ kind: 'blog', locale: 'en', page: 2 }, '/blog/page/2', '/es/blog/page/2'],
+    [
+      { kind: 'blogPage', locale: 'en', page: 2, availableLocales: ['en', 'es'] },
+      '/blog/page/2',
+      '/es/blog/page/2',
+    ],
     [{ kind: 'tags', locale: 'en' }, '/tags', '/es/tags'],
     [{ kind: 'about', locale: 'en' }, '/about', '/es/about'],
     [{ kind: 'guides', locale: 'en' }, '/guides', '/es/guides'],
@@ -260,6 +264,25 @@ describe('localized metadata for every page kind', () => {
     expect(metadata.alternates?.canonical).toBe('/es/tags/rxjs')
     expect(metadata.alternates?.languages).toBeUndefined()
     expect((metadata.openGraph as any).alternateLocale).toBeUndefined()
+  })
+
+  it('links paginated blog pages only to translations that exist', async () => {
+    const sitemapUrls = new Set((await sitemap()).map(({ url }) => url))
+
+    for (const [locale, prefix] of [
+      ['en', '/blog/page'],
+      ['es', '/es/blog/page'],
+    ] as const) {
+      for (let page = 2; sitemapUrls.has(absoluteUrl(`${prefix}/${page}`)); page++) {
+        const availableLocales = await getBlogPageLocales(page)
+        const metadata = localizedMetadata({ kind: 'blogPage', locale, page, availableLocales })
+
+        expect(availableLocales).toContain(locale)
+        for (const path of Object.values(metadata.alternates?.languages ?? {})) {
+          expect(sitemapUrls).toContain(absoluteUrl(path as string))
+        }
+      }
+    }
   })
 
   it('links a tag available in both locales', () => {

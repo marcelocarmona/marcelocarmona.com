@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import ListLayout from '@/layouts/ListLayout'
 import PaginationLinkTags from '@/components/PaginationLinkTags'
 import { localizedMetadata } from '@/lib/metadata'
-import { getAllFilesFrontMatter } from '@/lib/mdx'
+import { getAllFilesFrontMatter, getBlogPageLocales } from '@/lib/mdx'
 import { POSTS_PER_PAGE } from '@/lib/posts'
 import type { PageNumberProps } from '@/types/next'
 
@@ -12,7 +12,12 @@ export async function generateMetadata({ params }: PageNumberProps) {
   const parsedPage = parseInt(page, 10)
   const pageNumber = Number.isNaN(parsedPage) || parsedPage < 1 ? 1 : parsedPage
 
-  return localizedMetadata({ kind: 'blog', locale: 'en', page: pageNumber })
+  return localizedMetadata({
+    kind: 'blogPage',
+    locale: 'en',
+    page: pageNumber,
+    availableLocales: await getBlogPageLocales(pageNumber),
+  })
 }
 
 export async function generateStaticParams() {

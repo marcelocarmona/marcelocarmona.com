@@ -3,6 +3,10 @@ import Link from './Link'
 import type { ProjectData } from '@/types/site'
 import { cn } from '@/lib/utils/cn'
 
+// One column below `md`, two above. Matches the card widths set by SectionContainer.
+const imageSizes =
+  '(min-width: 1280px) 496px, (min-width: 768px) 344px, (min-width: 576px) 512px, 100vw'
+
 const Card = ({ title, description, imgSrc, href }: ProjectData) => (
   <div className="p-4 md:w-1/2" style={{ maxWidth: '544px' }}>
     <div
@@ -17,6 +21,7 @@ const Card = ({ title, description, imgSrc, href }: ProjectData) => (
               className="object-cover object-center md:h-36 lg:h-48"
               width={544}
               height={306}
+              sizes={imageSizes}
             />
           </Link>
         ) : (
@@ -26,6 +31,7 @@ const Card = ({ title, description, imgSrc, href }: ProjectData) => (
             className="object-cover object-center md:h-36 lg:h-48"
             width={544}
             height={306}
+            sizes={imageSizes}
           />
         ))}
       <div className="p-6">

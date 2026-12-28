@@ -469,7 +469,7 @@ export default function SfCrashMapAtlas() {
                 <label className="relative block w-full">
                   <span className="sr-only">Search neighborhoods</span>
                   <span
-                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-400 dark:text-neutral-500"
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-500 dark:text-neutral-400"
                     aria-hidden="true"
                   >
                     Find
