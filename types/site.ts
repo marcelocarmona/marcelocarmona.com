@@ -26,9 +26,6 @@ export interface SiteMetadata {
     vercelAnalytics: boolean
     vercelSpeedInsights: boolean
   }
-  newsletter: {
-    provider: string
-  }
   comment: {
     provider: 'giscus' | 'utterances' | 'disqus' | string
     giscusConfig: Record<string, string | undefined>

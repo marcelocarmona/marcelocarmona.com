@@ -2,10 +2,8 @@ import Image from '@/components/Image'
 import HomeFocusAreas from '@/components/HomeFocusAreas'
 import HoverPrefetchLink from '@/components/HoverPrefetchLink'
 import Link from '@/components/Link'
-import NewsletterForm from '@/components/NewsletterForm'
 import Tag from '@/components/Tag'
 import { DisplayTitle, Typeset } from '@/components/ui/typography'
-import siteMetadata from '@/data/siteMetadata'
 import { getBlogPath, getPostPath } from '@/lib/i18n/routes'
 import { getUiCopy } from '@/lib/i18n/ui'
 import { localizedMetadata } from '@/lib/metadata'
@@ -140,11 +138,6 @@ export default async function SpanishHomePage() {
           >
             Ver todos &rarr;
           </Link>
-        </div>
-      )}
-      {siteMetadata.newsletter.provider !== '' && (
-        <div className="flex items-center justify-center pt-4">
-          <NewsletterForm />
         </div>
       )}
     </>

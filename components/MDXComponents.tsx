@@ -12,7 +12,6 @@ import Image from './Image'
 import CustomLink from './Link'
 import TOCInline from './TOCInline'
 import Pre from './Pre'
-import { BlogNewsletterForm } from './NewsletterForm'
 
 const Layouts: Record<string, ComponentType<any>> = {
   AuthorLayout,
@@ -35,7 +34,6 @@ const BaseMDXComponents = {
   TOCInline,
   a: CustomLink,
   pre: Pre,
-  BlogNewsletterForm: BlogNewsletterForm,
   HashRingDemo,
   QuorumDemo,
   TailLatencyDemo,

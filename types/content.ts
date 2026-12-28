@@ -70,7 +70,3 @@ export interface LanguageVersion {
   locale: Locale
   languageLabel: string
 }
-
-export interface NewsletterResponse {
-  error: string
-}
