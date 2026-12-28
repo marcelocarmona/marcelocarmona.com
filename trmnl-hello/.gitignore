@@ -1,8 +1,0 @@
-**/.env
-node_modules/
-**/.pio/
-**/.venv/
-.vscode/
-firmware/backups/
-artifacts/screenshots/
-.DS_Store

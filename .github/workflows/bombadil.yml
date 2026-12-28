@@ -6,7 +6,6 @@ on:
       - AGENTS.md
       - GLOSSARY.md
       - README.md
-      - 'trmnl-hello/**'
   schedule:
     - cron: '17 3 * * *'
       timezone: America/Los_Angeles

@@ -47,7 +47,7 @@ To see what happens when a refresh fails, I gave the renderer a sample reading. 
 
 Putting a zero on the screen would mean I'd used my whole allowance. Clearing it would throw away the one thing I still knew. I kept the 69%, changed the label to `STALE`, and left the clock at 10:00. Using 10:05 there would give an old reading a fresh timestamp. If the very first read fails, there's nothing to keep, so the screen says “Usage information unavailable.”
 
-I pinned this down in the [usage-source test](https://github.com/marcelocarmona/marcelocarmona.com/blob/main/trmnl-hello/server/test/usage-source.test.mjs). After one good reading and one failed call, these two assertions have to hold.
+I pinned this down in the [usage-source test](https://github.com/marcelocarmona/marcelocarmona.com/blob/eb14f3397a35da5024fc74634bcf59f4daa8fab6/trmnl-hello/server/test/usage-source.test.mjs). After one good reading and one failed call, these two assertions have to hold.
 
 ```js
 assert.equal(stale.stale, true)
@@ -56,4 +56,4 @@ assert.equal(stale.primary.remainingPercent, 69)
 
 There's one failure the server can't draw a picture of. If the Mac goes to sleep, the TRMNL can't get another bitmap from it. The last image it received might still say `LIVE`. That's why I put the time beside _both_ labels. If I walk past at lunch and see “LIVE · 10:00 AM,” I'll check the Mac before counting on that 69%.
 
-If you'd like to try InkPulse, the [server setup](https://github.com/marcelocarmona/marcelocarmona.com/tree/main/trmnl-hello/server) includes the browser preview. You can see what your own limits look like before deciding whether to give them a spot on your desk.
+If you'd like to try InkPulse, the [server setup](https://github.com/marcelocarmona/marcelocarmona.com/tree/eb14f3397a35da5024fc74634bcf59f4daa8fab6/trmnl-hello/server) includes the browser preview. You can see what your own limits look like before deciding whether to give them a spot on your desk.
