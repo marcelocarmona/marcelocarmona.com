@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-dependencies
@@ -23,6 +24,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
+          # Keep the write token away from dependency install scripts.
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -78,12 +81,27 @@ jobs:
         if: steps.changes.outputs.updated == 'true'
         run: npm run build
 
-      - name: Commit and push
+      - name: Open or update pull request
         if: steps.changes.outputs.updated == 'true'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: chore/update-dependencies
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json
           git commit -m "chore(deps): update direct dependencies"
-          git push origin HEAD:main
+
+          gh auth setup-git
+
+          # Skip the push when the open branch already has exactly these files.
+          if ! git fetch --depth=1 origin "$BRANCH" || ! git diff --quiet FETCH_HEAD HEAD; then
+            git push --force origin "HEAD:refs/heads/$BRANCH"
+          fi
+
+          if [[ -z "$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[].number')" ]]; then
+            gh pr create --head "$BRANCH" --base main \
+              --title "chore(deps): update direct dependencies" \
+              --body "Daily dependency update. Audit, lint, tests and build passed in the update job. This branch is overwritten on each run, so don't add commits to it."
+          fi
