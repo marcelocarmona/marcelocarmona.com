@@ -14,7 +14,7 @@ The site currently includes:
 - Next.js 16
 - React 19
 - Tailwind CSS 4
-- MDX via `mdx-bundler`
+- MDX via `@mdx-js/mdx`, rendered on the server
 - Giscus comments
 - Optional Sentry integration
 

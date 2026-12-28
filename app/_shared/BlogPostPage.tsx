@@ -99,7 +99,7 @@ export default async function BlogPostPage({
     )
   )
 
-  const { mdxSource, toc, frontMatter } = post
+  const { Content, toc, frontMatter } = post
 
   if (frontMatter.draft === true) {
     return (
@@ -134,7 +134,7 @@ export default async function BlogPostPage({
     <MDXLayoutRenderer
       layout={frontMatter.layout || DEFAULT_LAYOUT}
       toc={toc}
-      mdxSource={mdxSource}
+      Content={Content}
       frontMatter={frontMatter}
       authorDetails={authorDetails}
       prev={prev}
