@@ -133,7 +133,7 @@ export default function SfCrashMapAtlas() {
       setErrorMessage('')
 
       try {
-        const response = await fetch(`/api/sf-crash-map?period=${activePeriod}`)
+        const response = await fetch(`/api/sf-crash-map/${activePeriod}`)
         if (!response.ok) {
           throw new Error(`SF Crash Map API returned ${response.status}`)
         }
@@ -278,10 +278,12 @@ export default function SfCrashMapAtlas() {
 
   useEffect(() => {
     const map = mapRef.current
-    if (!atlas || !map || !map.isStyleLoaded()) return
+    // The load handler adds this source. isStyleLoaded() is also false while tiles load, so
+    // checking it here would leave the previous period's crashes on the map.
+    const crashSource = map?.getSource('crashes') as GeoJSONSource | undefined
+    if (!atlas || !map || !crashSource) return
 
-    const crashSource = map.getSource('crashes') as GeoJSONSource | undefined
-    crashSource?.setData(atlas.crashes as FeatureCollection)
+    crashSource.setData(atlas.crashes as FeatureCollection)
     const latest = latestMapStateRef.current
     syncCrashLayerFilters(map, latest.activeFocus, latest.volumeIds, latest.selectedNeighborhoodId)
   }, [atlas])
@@ -590,6 +592,19 @@ export default function SfCrashMapAtlas() {
         <aside className="order-1 bg-neutral-950 lg:sticky lg:top-0 lg:order-2 lg:h-dvh lg:self-start">
           <div className="relative h-[420px] lg:h-full">
             <div ref={mapContainerRef} className="sf-crash-map-map size-full" />
+
+            <div
+              role="status"
+              className="pointer-events-none absolute inset-x-4 top-1/2 flex -translate-y-1/2 justify-center"
+            >
+              {atlas ? null : (
+                <span className="rounded-md bg-neutral-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg ring-1 ring-white/10">
+                  {loadState === 'error'
+                    ? 'Crash records did not load.'
+                    : `Loading crash records: ${activePeriodOption.label.toLowerCase()}...`}
+                </span>
+              )}
+            </div>
 
             <div className="pointer-events-none absolute left-4 top-4 max-w-[calc(100%-2rem)] rounded-md bg-neutral-950/90 px-3 py-2 text-xs text-white shadow-lg ring-1 ring-white/10 backdrop-blur">
               <div className="font-semibold">Map focus</div>
