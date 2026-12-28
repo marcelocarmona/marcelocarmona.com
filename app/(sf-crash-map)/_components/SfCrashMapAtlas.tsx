@@ -617,9 +617,7 @@ export default function SfCrashMapAtlas() {
                   : activePeriodOption.label}
               </div>
               <div className="flex flex-col gap-2 mt-3">
-                {activeFocus !== 'ped-bike' ? (
-                  <LegendRow color="#f43f5e" label="Severe or fatal record" round />
-                ) : null}
+                <LegendRow color="#f43f5e" label="Severe or fatal record" round />
                 {activeFocus !== 'severe' ? (
                   <LegendRow color="#22d3ee" label="Pedestrian or bicycle record" round />
                 ) : null}
@@ -699,7 +697,7 @@ function getCrashPointFilter(activeFocus: FocusKey, volumeIds: Set<string>): Map
   }
 
   if (activeFocus === 'ped-bike') {
-    return asMapFilter(['==', ['get', 'crashKind'], 'ped-bike'])
+    return asMapFilter(['==', ['get', 'isPedBike'], true])
   }
 
   if (activeFocus === 'volume') {
@@ -727,7 +725,7 @@ function getSelectedCrashFilter(
   }
 
   if (activeFocus === 'ped-bike') {
-    return asMapFilter(['all', neighborhoodFilter, ['==', ['get', 'crashKind'], 'ped-bike']])
+    return asMapFilter(['all', neighborhoodFilter, ['==', ['get', 'isPedBike'], true]])
   }
 
   return asMapFilter(neighborhoodFilter)
@@ -771,7 +769,7 @@ function crashMatchesFocus(
   volumeIds: Set<string>
 ) {
   if (activeFocus === 'severe') return feature.properties.crashKind === 'severe-fatal'
-  if (activeFocus === 'ped-bike') return feature.properties.crashKind === 'ped-bike'
+  if (activeFocus === 'ped-bike') return feature.properties.isPedBike
   if (activeFocus === 'volume') return volumeIds.has(feature.properties.neighborhoodId)
   return true
 }

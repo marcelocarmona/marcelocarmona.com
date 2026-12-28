@@ -272,6 +272,47 @@ describe('sf crash map neighborhood data transforms', () => {
     })
   })
 
+  it('marks severe walk/bike crashes as both severe and walk/bike', () => {
+    const atlas = buildSfCrashMapAtlas({
+      generatedAt: '2026-05-13T00:00:00.000Z',
+      crashes: {
+        type: 'FeatureCollection',
+        features: [
+          crashFeature({
+            unique_id: 'fatal-ped',
+            accident_year: '2025',
+            collision_severity: 'Fatal',
+            dph_col_grp_description: 'Vehicle-Pedestrian',
+          }),
+          crashFeature({
+            unique_id: 'fatal-driver',
+            accident_year: '2025',
+            collision_severity: 'Fatal',
+            dph_col_grp_description: 'Vehicle(s) Only Involved',
+          }),
+          crashFeature({
+            unique_id: 'minor-bike',
+            accident_year: '2025',
+            collision_severity: 'Injury (Complaint of Pain)',
+            dph_col_grp_description: 'Vehicle-Bicycle',
+          }),
+        ],
+      },
+    })
+
+    expect(
+      atlas.crashes.features.map(({ properties }) => [
+        properties.unique_id,
+        properties.crashKind,
+        properties.isPedBike,
+      ])
+    ).toEqual([
+      ['fatal-ped', 'severe-fatal', true],
+      ['fatal-driver', 'severe-fatal', false],
+      ['minor-bike', 'ped-bike', true],
+    ])
+  })
+
   it('handles missing neighborhoods, null geometry, and empty crash payloads', () => {
     const atlas = buildSfCrashMapAtlas({
       generatedAt: '2026-05-13T00:00:00.000Z',
