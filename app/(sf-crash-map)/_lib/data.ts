@@ -26,9 +26,7 @@ export interface DataSfCrashProperties extends Record<string, unknown> {
   collision_date?: string | null
   analysis_neighborhood?: string | null
   supervisor_district?: string | number | null
-  street_view?: string | null
   data_loaded_at?: string | null
-  data_updated_at?: string | null
 }
 
 export interface SfCrashMapNeighborhood {
@@ -43,7 +41,17 @@ export interface SfCrashMapNeighborhood {
   score: number
 }
 
-export interface SfCrashMapCrashProperties extends DataSfCrashProperties {
+// Sent to the browser once per mapped crash, so only add fields the map reads.
+export interface SfCrashMapCrashProperties extends Pick<
+  DataSfCrashProperties,
+  | 'unique_id'
+  | 'primary_rd'
+  | 'secondary_rd'
+  | 'collision_severity'
+  | 'dph_col_grp_description'
+  | 'collision_date'
+> {
+  [key: string]: unknown
   crashKind: 'severe-fatal' | 'ped-bike'
   isPedBike: boolean
   neighborhoodId: string
@@ -187,9 +195,15 @@ export function buildSfCrashMapAtlas({
         : 'ped-bike'
 
       return {
-        ...feature,
+        type: feature.type,
+        geometry: feature.geometry,
         properties: {
-          ...feature.properties,
+          unique_id: feature.properties.unique_id,
+          primary_rd: feature.properties.primary_rd,
+          secondary_rd: feature.properties.secondary_rd,
+          collision_severity: feature.properties.collision_severity,
+          dph_col_grp_description: feature.properties.dph_col_grp_description,
+          collision_date: feature.properties.collision_date,
           crashKind,
           isPedBike: isPedBikeCrash(feature.properties),
           neighborhoodId: slugify(getNeighborhoodKey(feature.properties)),
