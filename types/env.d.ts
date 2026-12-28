@@ -7,19 +7,6 @@ declare namespace NodeJS {
     NEXT_PUBLIC_UTTERANCES_REPO?: string
     NEXT_PUBLIC_DISQUS_SHORTNAME?: string
     NEXT_PUBLIC_SENTRY_DSN?: string
-    MAILCHIMP_API_KEY?: string
-    MAILCHIMP_API_SERVER?: string
-    MAILCHIMP_AUDIENCE_ID?: string
-    BUTTONDOWN_API_URL?: string
-    BUTTONDOWN_API_KEY?: string
-    CONVERTKIT_API_URL?: string
-    CONVERTKIT_API_KEY?: string
-    CONVERTKIT_FORM_ID?: string
-    KLAVIYO_API_KEY?: string
-    KLAVIYO_LIST_ID?: string
-    EMAILOCTOPUS_API_URL?: string
-    EMAILOCTOPUS_API_KEY?: string
-    EMAILOCTOPUS_LIST_ID?: string
   }
 }
 

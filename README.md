@@ -16,7 +16,7 @@ The site currently includes:
 - Tailwind CSS 4
 - MDX via `mdx-bundler`
 - Giscus comments
-- Optional Sentry and newsletter integrations
+- Optional Sentry integration
 
 ## Requirements
 
@@ -96,13 +96,12 @@ Most variables are optional and only needed if you want to enable:
 
 - Giscus, Utterances, or Disqus comments
 - Sentry
-- Newsletter provider API routes
 
 If you are only editing content, layout, or styles, you can usually leave them unset.
 
 ## Where to edit
 
-- `data/siteMetadata.ts`: site metadata, social links, analytics, comments, newsletter settings
+- `data/siteMetadata.ts`: site metadata, social links, analytics, comments
 - `data/blog/`: blog posts in `.md` or `.mdx`
 - `data/authors/default.md`: author profile
 - `data/projectsData.ts`: projects page data
