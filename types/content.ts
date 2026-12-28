@@ -1,3 +1,5 @@
+import type { MDXContent } from 'mdx/types'
+
 export type Locale = 'en' | 'es'
 export type LocaleInput = Locale | string | null | undefined
 
@@ -36,7 +38,7 @@ export interface ContentFrontMatter {
 }
 
 export interface MdxFile {
-  mdxSource: string
+  Content: MDXContent
   toc: TocHeading[]
   frontMatter: ContentFrontMatter
 }

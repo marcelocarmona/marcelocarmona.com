@@ -31,6 +31,9 @@ function copyMaplibreWorker() {
 
 copyMaplibreWorker()
 
+// React needs eval in development for its debugging tools. Production doesn't.
+const developmentScriptSources = process.env.NODE_ENV === 'development' ? "'unsafe-eval'" : ''
+
 // You might need to insert additional domains in script-src if you are using external services
 const ContentSecurityPolicy = `
   default-src 'self';
@@ -38,7 +41,7 @@ const ContentSecurityPolicy = `
   object-src 'none';
   form-action 'self';
   frame-ancestors 'none';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app marcelocarmona-com.disqus.com www.googletagmanager.com www.google-analytics.com https://static.cloudflareinsights.com;
+  script-src 'self' ${developmentScriptSources} 'unsafe-inline' giscus.app marcelocarmona-com.disqus.com www.googletagmanager.com www.google-analytics.com https://static.cloudflareinsights.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src * blob: data:;
   media-src 'self';

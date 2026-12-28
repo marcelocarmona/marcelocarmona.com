@@ -1,12 +1,11 @@
 import fs from 'fs'
 import matter from 'gray-matter'
 import path from 'path'
-import readingTime from 'reading-time'
+import * as jsxRuntime from 'react/jsx-runtime'
 import vitesseDark from 'shiki/themes/vitesse-dark.mjs'
 import type { ContentFrontMatter, MdxFile, TocHeading } from '@/types/content'
 import { normalizeLocale } from './locales'
 import getAllFilesRecursively from './utils/files'
-import remarkExtractFrontmatter from './remark-extract-frontmatter'
 import remarkTocHeadings from './remark-toc-headings'
 import remarkImgToJsx from './remark-img-to-jsx'
 import { buildVideoFrontMatter } from './video'
@@ -67,7 +66,7 @@ export function dateSortDesc(a: string | null | undefined, b: string | null | un
 
 export async function getFileBySlug(type: string, slug: string): Promise<MdxFile> {
   const [
-    { bundleMDX },
+    { compile, run },
     { default: remarkGfm },
     { default: remarkMath },
     { default: rehypeSlug },
@@ -75,7 +74,7 @@ export async function getFileBySlug(type: string, slug: string): Promise<MdxFile
     { default: rehypeKatex },
     { default: rehypePrettyCode },
   ] = await Promise.all([
-    import('mdx-bundler'),
+    import('@mdx-js/mdx'),
     import('remark-gfm'),
     import('remark-math'),
     import('rehype-slug'),
@@ -90,50 +89,30 @@ export async function getFileBySlug(type: string, slug: string): Promise<MdxFile
     ? fs.readFileSync(mdxPath, 'utf8')
     : fs.readFileSync(mdPath, 'utf8')
 
-  // https://github.com/kentcdodds/mdx-bundler#nextjs-esbuild-enoent
-  if (process.platform === 'win32') {
-    process.env.ESBUILD_BINARY_PATH = path.join(root, 'node_modules', 'esbuild', 'esbuild.exe')
-  } else {
-    process.env.ESBUILD_BINARY_PATH = path.join(root, 'node_modules', 'esbuild', 'bin', 'esbuild')
+  const { content, data: frontmatter } = matter(source) as {
+    content: string
+    data: Record<string, any>
   }
+  const toc: TocHeading[] = []
 
-  let toc: TocHeading[] = []
-
-  const mdxBundleOptions: any = {
-    source,
-    // mdx imports can be automatically source from the components directory
-    cwd: path.join(root, 'components'),
-    mdxOptions(options: any) {
-      // this is the recommended way to add custom remark/rehype plugins:
-      // The syntax might look weird, but it protects you in case we add/remove
-      // plugins in the future.
-      options.remarkPlugins = [
-        ...(options.remarkPlugins ?? []),
-        remarkExtractFrontmatter,
+  const code = String(
+    await compile(content, {
+      outputFormat: 'function-body',
+      remarkPlugins: [
         [remarkTocHeadings, { exportRef: toc }],
         remarkGfm,
         remarkMath,
         remarkImgToJsx,
-      ]
-      options.rehypePlugins = [
-        ...(options.rehypePlugins ?? []),
+      ],
+      rehypePlugins: [
         rehypeSlug,
         rehypeAutolinkHeadings,
         rehypeKatex,
         [rehypePrettyCode, rehypePrettyCodeOptions],
-      ]
-      return options
-    },
-    esbuildOptions: (options: any) => {
-      options.loader = {
-        ...options.loader,
-        '.js': 'jsx',
-      }
-      return options
-    },
-  }
-
-  const { code, frontmatter } = await bundleMDX(mdxBundleOptions)
+      ],
+    })
+  )
+  const { default: Content } = await run(code, jsxRuntime)
 
   // rehype-katex only emits `katex` class names when remark-math actually matched
   // math delimiters, so the compiled output is an exact signal for whether this post
@@ -142,13 +121,12 @@ export async function getFileBySlug(type: string, slug: string): Promise<MdxFile
   const hasMath = code.includes('katex')
 
   return {
-    mdxSource: code,
+    Content,
     toc,
     frontMatter: {
-      readingTime: readingTime(code),
       slug,
       fileName: fs.existsSync(mdxPath) ? `${slug}.mdx` : `${slug}.md`,
-      ...(frontmatter as Record<string, any>),
+      ...frontmatter,
       lang: normalizeLocale(frontmatter.lang),
       locale: normalizeLocale(frontmatter.lang),
       date: frontmatter.date ? new Date(frontmatter.date).toISOString() : null,
