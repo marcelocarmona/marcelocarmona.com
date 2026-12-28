@@ -45,6 +45,7 @@ export interface SfCrashMapNeighborhood {
 
 export interface SfCrashMapCrashProperties extends DataSfCrashProperties {
   crashKind: 'severe-fatal' | 'ped-bike'
+  isPedBike: boolean
   neighborhoodId: string
   neighborhoodName: string
 }
@@ -190,6 +191,7 @@ export function buildSfCrashMapAtlas({
         properties: {
           ...feature.properties,
           crashKind,
+          isPedBike: isPedBikeCrash(feature.properties),
           neighborhoodId: slugify(getNeighborhoodKey(feature.properties)),
           neighborhoodName: getNeighborhoodName(feature.properties),
         },
